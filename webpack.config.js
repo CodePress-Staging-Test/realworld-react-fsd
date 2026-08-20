@@ -20,6 +20,10 @@ module.exports = (env) => {
   const isDev = process.env.NODE_ENV === 'development';
   const isProd = process.env.NODE_ENV === 'production';
 
+  // CodePress Live Dev Server bind/HMR settings (managed)
+  const codepressHmrClientPort = Number(process.env.CODEPRESS_HMR_CLIENT_PORT);
+  const codepressHmrProtocol = process.env.CODEPRESS_HMR_PROTOCOL;
+
   const plugins = [
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, 'public', 'index.html'),
@@ -63,12 +67,25 @@ module.exports = (env) => {
   let devServer;
   if (isDev) {
     devServer = {
+      // CodePress Live Dev Server preview host/HMR settings (managed)
+      host: process.env.CODEPRESS_BIND_HOST || '0.0.0.0',
+      allowedHosts: 'all',
       port: process.env.PORT,
       historyApiFallback: true,
       hot: true,
       devMiddleware: { writeToDisk: true },
       static: { directory: path.resolve(__dirname, 'public') },
-      client: { overlay: false },
+      client: {
+        overlay: false,
+        ...(codepressHmrClientPort && codepressHmrProtocol
+          ? {
+              webSocketURL: {
+                port: codepressHmrClientPort,
+                protocol: codepressHmrProtocol,
+              },
+            }
+          : {}),
+      },
     };
   }
 
