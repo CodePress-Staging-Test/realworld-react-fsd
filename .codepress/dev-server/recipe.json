@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "bootstrapped_at": "2026-08-20T13:20:55Z",
+  "discovery_branch": "codepress/bootstrap/dev-server/3a42ee7d54434246",
+  "frontends": [
+    {
+      "label": "web",
+      "working_dir": "",
+      "description": "RealWorld Medium-style React article app built with Feature-Sliced Design",
+      "dockerfile_path": ".codepress/dev-server/Dockerfile.web",
+      "dev_command": "yarn start",
+      "prebuild_command": "",
+      "prebuild_inputs": [],
+      "framework": "",
+      "package_manager": "yarn",
+      "install_command": "yarn install --frozen-lockfile",
+      "dependency_manifests": ["yarn.lock"],
+      "dev_port": 30401,
+      "system_packages": ["procps"],
+      "size": "medium"
+    }
+  ]
+}
